@@ -18,7 +18,7 @@ pub mod voting {
     
     pub fn initialize_candidate(ctx: Context<InitializeCandidate>, candidate: String, _poll_id: u64) -> Result<()>{
         ctx.accounts.candidate_account.candidate_name = candidate;
-        ctx.accounts.candidate_account.candidate_votes = 0;
+        ctx.accounts.poll_account.poll_option_index += 1;
         Ok(())
     }
 
